@@ -1,0 +1,4 @@
+# Yahan wo READ-ONLY AT commands likho jo Serial Port Monitor se SamFW ke capture mein mile.
+# Har line mein ek command. '#' se shuru hone wali line ignore hoti hai.
+# Example (uncomment karke try karo):
+# AT+CLAC
