@@ -1,0 +1,24 @@
+name: Build EXE
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish
+        run: dotnet publish SamsungInfoReader.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+      - name: Add adb
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://dl.google.com/android/repository/platform-tools-latest-windows.zip -OutFile pt.zip
+          Expand-Archive pt.zip -DestinationPath pt
+          Copy-Item pt/platform-tools/adb.exe, pt/platform-tools/AdbWinApi.dll, pt/platform-tools/AdbWinUsbApi.dll out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SamsungInfoReader
+          path: out/
